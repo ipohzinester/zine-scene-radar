@@ -1,0 +1,16 @@
+{
+  "categories": [
+    { "id": "ZINE_DROP", "label": "ZINE DROP" },
+    { "id": "EVENT", "label": "EVENT" },
+    { "id": "ZINE_FAIR", "label": "ZINE FAIR" },
+    { "id": "ZINE_SWAP", "label": "ZINE SWAP" },
+    { "id": "OPEN_CALL", "label": "OPEN CALL" },
+    { "id": "WORKSHOP", "label": "WORKSHOP" },
+    { "id": "EXHIBITION", "label": "EXHIBITION" },
+    { "id": "SMALL_PRESS", "label": "SMALL PRESS" },
+    { "id": "ARTIST_BOOK", "label": "ARTIST BOOK" },
+    { "id": "COMMUNITY", "label": "COMMUNITY" },
+    { "id": "CALL_FOR_SUBMISSIONS", "label": "CALL FOR SUBMISSIONS" },
+    { "id": "OTHER", "label": "OTHER" }
+  ]
+}

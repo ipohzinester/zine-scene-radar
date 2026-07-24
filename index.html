@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📡 Zine Scene Radar — Malaysia's DIY Publishing Signal</title>
+<meta name="description" content="A living, AI-assisted radar scanning publicly available signals from Malaysia's zine and independent publishing scene. AI discovers, humans decide, the scene stays yours.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="zsr">
+
+<a class="zsr-skip-link" href="#zsr-main">Skip to signal archive</a>
+
+<div class="zsr-scanlines" aria-hidden="true"></div>
+
+<header class="zsr-header">
+  <div class="zsr-header-inner">
+    <div class="zsr-logo-row">
+      <span class="zsr-antenna" aria-hidden="true">📡</span>
+      <div class="zsr-title-block">
+        <h1 class="zsr-title">ZINE SCENE RADAR</h1>
+        <p class="zsr-subtitle">MALAYSIA&rsquo;S DIY PUBLISHING SIGNAL</p>
+      </div>
+    </div>
+    <div class="zsr-status-row">
+      <span class="zsr-status-dot" id="zsr-status-dot" aria-hidden="true"></span>
+      <span id="zsr-status-text">SCANNING THE SCENE</span>
+      <span class="zsr-status-sep" aria-hidden="true">/</span>
+      <span id="zsr-last-scan">LAST SCAN: —</span>
+    </div>
+  </div>
+</header>
+
+<main id="zsr-main">
+
+  <!-- LIVE MARQUEE -->
+  <section class="zsr-marquee-section" aria-labelledby="zsr-marquee-heading">
+    <h2 id="zsr-marquee-heading" class="zsr-visually-hidden">Live signal ticker</h2>
+    <div class="zsr-marquee-label">📡 LIVE SIGNAL →</div>
+    <div class="zsr-marquee-viewport" id="zsr-marquee-viewport" tabindex="0"
+         role="marquee" aria-live="off"
+         aria-label="Scrolling ticker of the latest zine scene signals. Press Enter on a headline to open its source.">
+      <div class="zsr-marquee-track" id="zsr-marquee-track">
+        <!-- populated by app.js -->
+      </div>
+    </div>
+    <p class="zsr-marquee-hint">Hover, tap, or focus the ticker to pause it. Every headline below also appears as a full card in the archive.</p>
+  </section>
+
+  <!-- FILTERS + SEARCH -->
+  <section class="zsr-controls" aria-labelledby="zsr-controls-heading">
+    <h2 id="zsr-controls-heading" class="zsr-visually-hidden">Filter and search the signal archive</h2>
+
+    <div class="zsr-search-row">
+      <label for="zsr-search-input" class="zsr-search-label">🔍 SEARCH THE FREQUENCIES</label>
+      <input
+        type="search"
+        id="zsr-search-input"
+        class="zsr-search-input"
+        placeholder="headline, source, location, category…"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="zsr-filter-group">
+      <span class="zsr-filter-group-label">CATEGORY</span>
+      <div class="zsr-filter-chips" id="zsr-category-filters" role="group" aria-label="Filter by category"></div>
+    </div>
+
+    <div class="zsr-filter-group">
+      <span class="zsr-filter-group-label">LOCATION</span>
+      <div class="zsr-filter-chips" id="zsr-location-filters" role="group" aria-label="Filter by location"></div>
+    </div>
+  </section>
+
+  <!-- NEWS ARCHIVE -->
+  <section class="zsr-archive" aria-labelledby="zsr-archive-heading">
+    <h2 id="zsr-archive-heading" class="zsr-section-heading">📼 SIGNAL ARCHIVE</h2>
+    <p class="zsr-result-count" id="zsr-result-count" aria-live="polite"></p>
+    <div class="zsr-card-grid" id="zsr-card-grid">
+      <!-- populated by app.js -->
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="zsr-about" aria-labelledby="zsr-about-heading">
+    <h2 id="zsr-about-heading" class="zsr-section-heading">📖 ABOUT THE RADAR</h2>
+    <div class="zsr-about-body">
+      <p>
+        The Zine Scene Radar scans publicly available signals from Malaysia&rsquo;s DIY publishing
+        and independent creative scene. AI helps discover, sort, and summarize these signals.
+        Every item links back to its original source.
+      </p>
+      <p class="zsr-about-disclaimer">
+        The Radar only reflects publicly discoverable information and community submissions —
+        it is not, and doesn&rsquo;t claim to be, a comprehensive record of everything happening
+        in the scene.
+      </p>
+      <ul class="zsr-about-manifesto">
+        <li>AI discovers.</li>
+        <li>Humans decide.</li>
+        <li>The scene stays yours.</li>
+      </ul>
+      <details class="zsr-how-it-works">
+        <summary>HOW IT WORKS →</summary>
+        <ol>
+          <li>A scheduled scan reads public RSS feeds and news search results.</li>
+          <li>Duplicate and previously-seen items are filtered out.</li>
+          <li>An AI editorial assistant checks each new item for a genuine Malaysian zine/DIY-publishing connection, then writes a short summary — never inventing facts, dates, or sources.</li>
+          <li>Only items that clear the relevance bar are added to the archive, always linked back to the original source.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- SEND A SIGNAL -->
+  <section class="zsr-signal-cta" aria-labelledby="zsr-signal-cta-heading">
+    <h2 id="zsr-signal-cta-heading" class="zsr-section-heading">📢 SEND A SIGNAL</h2>
+    <p>Know something happening in the Malaysian zine scene?</p>
+    <p class="zsr-signal-examples">
+      New zine · Zine fair · Zine swap · Open call · Workshop · Exhibition · Small press announcement
+    </p>
+    <a href="#" id="zsr-signal-button" class="zsr-signal-button" target="_blank" rel="noopener noreferrer">
+      SEND IT TO THE RADAR →
+    </a>
+    <p id="zsr-signal-fallback" class="zsr-signal-fallback" hidden>Submission portal coming soon.</p>
+  </section>
+
+</main>
+
+<footer class="zsr-footer">
+  <p>📡 ZINE SCENE RADAR — an independent, AI-assisted signal for Malaysia&rsquo;s zine scene.</p>
+  <p class="zsr-footer-small">AI discovers. Humans decide. The scene stays yours.</p>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
